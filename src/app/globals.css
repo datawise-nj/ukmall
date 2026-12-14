@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* UK Mall palette – taken from the logo (gold "UK") and the dark façade */
+  --color-gold-50: #fdf8e7;
+  --color-gold-100: #faefc4;
+  --color-gold-200: #f5de87;
+  --color-gold-300: #fcc94a;
+  --color-gold-400: #fbb817;
+  --color-gold-500: #e3a00b;
+  --color-gold-600: #b37f07;
+  --color-gold-700: #8a5f0a;
+  --color-ink-950: #0b0b0d;
+  --color-ink-900: #121215;
+  --color-ink-800: #1b1b20;
+  --color-ink-700: #2a2a31;
+  --color-ink-600: #45454f;
+  --color-ivory: #f8f5ef;
+  --color-sand: #efe9de;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink-900 antialiased;
+  }
+  ::selection {
+    @apply bg-gold-300 text-ink-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-gold-600;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current;
+  }
+  .display {
+    @apply font-display font-medium leading-[1.02] tracking-tight;
+  }
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 bg-gold-400 text-ink-950 shadow-[0_10px_30px_-10px_rgba(251,184,23,0.6)] hover:-translate-y-0.5 hover:bg-gold-300;
+  }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 border border-white/40 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-ink-950;
+  }
+  .btn-dark {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 bg-ink-950 text-white hover:-translate-y-0.5 hover:bg-ink-800;
+  }
+  .prose-legal h2 {
+    @apply mt-12 mb-4 font-display text-2xl font-semibold text-ink-950 sm:text-3xl;
+  }
+  .prose-legal p {
+    @apply mb-4 leading-relaxed text-ink-600;
+  }
+  .prose-legal ul {
+    @apply mb-6 space-y-2.5 pl-0;
+  }
+  .prose-legal li {
+    @apply relative pl-6 leading-relaxed text-ink-600;
+  }
+  .prose-legal li::before {
+    content: "";
+    @apply absolute top-[0.65em] left-0 h-1.5 w-1.5 rounded-full bg-gold-400;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "ukmall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UK Mall Quetta – official website rebuilt with Next.js",
+  "scripts": {
+    "assets": "node scripts/migrate-assets.mjs",
+    "predev": "node scripts/migrate-assets.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/migrate-assets.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.91.0",
+    "next": "^16.0.0",
+    "nodemailer": "^10.6.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.6.0"
+  }
+}
