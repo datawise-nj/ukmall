@@ -39,7 +39,7 @@ export default function Footer() {
 
       <div className="container-x relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Image src={site.logo} alt="UK Mall" width={1024} height={204} className="h-10 w-auto" />
+          <Image src={site.logo} alt="UK Mall Umer Khan" width={1024} height={162} className="h-12 w-auto" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">{intro}</p>
           <div className="mt-6 flex gap-3">
             <a

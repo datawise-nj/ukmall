@@ -38,11 +38,11 @@ export default function Navbar() {
           <Link href="/" className="relative z-10 shrink-0" aria-label="UK Mall – home">
             <Image
               src={site.logo}
-              alt="UK Mall"
+              alt="UK Mall Umer Khan"
               width={1024}
-              height={204}
+              height={162}
               priority
-              className={`w-auto transition-all duration-500 ${scrolled ? "h-8" : "h-9 sm:h-10"}`}
+              className={`w-auto transition-all duration-500 ${scrolled ? "h-9" : "h-10 sm:h-11"}`}
             />
           </Link>
 

@@ -30,7 +30,7 @@ export const site = {
       { days: "Friday", time: "3:00 PM – 10:00 PM" },
     ],
   },
-  logo: "/assets/brand/ukmall-logo.png",
+  logo: "/assets/brand/ukmall-umer-logo.png",
 };
 
 export const nav = [
