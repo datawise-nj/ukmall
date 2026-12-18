@@ -3,22 +3,45 @@ import { ArrowRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import Introduction from "@/components/home/Introduction";
 import BrowseBrands from "@/components/home/BrowseBrands";
-import Amenities from "@/components/home/Amenities";
-import Entertain from "@/components/home/Entertain";
 import Testimonials from "@/components/home/Testimonials";
-import AboutPreview from "@/components/home/AboutPreview";
 import ContactSection from "@/components/ContactSection";
 import Gallery from "@/components/Gallery";
 import SectionHeading from "@/components/SectionHeading";
-import { gallery } from "@/lib/site";
+import { gallery, photos } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Introduction />
+
+      <section className="bg-ink-950 py-20 text-white sm:py-28">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Inside the mall"
+            tone="dark"
+            title={
+              <>
+                A walk through <span className="italic text-gold-300">UK Mall</span>
+              </>
+            }
+            text="Stores, dining and the floors of the mall, in one short film."
+          />
+          <div className="mt-12 overflow-hidden rounded-[2rem] bg-black">
+            <video
+              className="aspect-video w-full object-cover"
+              controls
+              playsInline
+              preload="metadata"
+              poster={photos.inner}
+            >
+              <source src={photos.heroVideo} type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
       <BrowseBrands />
-      <Amenities />
 
       <section id="gallery" className="scroll-mt-20 py-24 sm:py-32">
         <div className="container-x">
@@ -41,10 +64,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Entertain />
       <Testimonials />
-      <AboutPreview />
-      <ContactSection />
+      <ContactSection showForm={false} />
     </>
   );
 }

@@ -10,7 +10,7 @@ export default function BrowseBrands() {
           eyebrow="Browse Brands"
           title={
             <>
-              More than <span className="italic text-gold-600">200 stores</span> of local & foreign brands
+              Local and foreign brands, <span className="italic text-gold-600">all in one place</span>
             </>
           }
         />

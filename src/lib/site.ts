@@ -10,7 +10,7 @@ export const site = {
   url: "https://ukmall.pk",
   title: "UK Mall Quetta – Largest Shopping Mall in Pakistan",
   description:
-    "The most visited retail mall in Quetta is UK Mall, with more than 200 stores of both local and foreign brands, an entertainment area and a food court.",
+    "The most visited retail mall in Quetta is UK Mall, with local and foreign brands, an entertainment area and a food court.",
   tagline: "Excellent space for your next shop",
   address: "UK Mall, Hali Rd, Quetta, Balochistan 87300",
   phone: "081 4166424",
@@ -62,16 +62,16 @@ export const photos = {
 
 /** Original "UK Mall Information" / "About UK Mall" copy */
 export const intro =
-  "The most visited retail mall in Quetta is UK Mall, which receives millions of tourists annually. This makes it the best shopping center in Quetta. The largest shopping mall in Quetta UK Mall, which has more than 200 stores of both local and foreign brands.";
+  "The most visited retail mall in Quetta is UK Mall, which receives millions of tourists annually. This makes it the best shopping center in Quetta. The largest shopping mall in Quetta brings local and foreign brands together under one roof.";
 
 export const aboutParagraphs = [
   intro +
     " The vibrant company organization Nazar Group is committed to delivering innovation and attaining superior results. We fulfill our commitments and uphold our word.",
-  "Welcome to Quetta, the biggest city in Baluchistan, the safest destination to shop, dine, and have fun. A team of highly qualified local and international experts designed UK Mall, a state-of-the-art shopping complex with more than 200 domestic and international brands, an entertainment area, and a food court, all in compliance with international standards.",
+    "Welcome to Quetta, the biggest city in Baluchistan, the safest destination to shop, dine, and have fun. A team of highly qualified local and international experts designed UK Mall, a state-of-the-art shopping complex with local and international brands, an entertainment area, and a food court, all in compliance with international standards.",
 ];
 
 export const stats = [
-  { value: 200, suffix: "+", label: "Local & international brand stores" },
+  { text: "One roof", label: "Local and international brands, side by side" },
   { text: "Millions", label: "Visitors welcomed every year" },
   { value: 7, suffix: "", label: "Days a week, open for you" },
   { value: 1, suffix: "", label: "Roof for shopping, dining & entertainment" },
@@ -98,20 +98,20 @@ export const gallery = [
   124, 132, 141, 151, 172, 182, 183,
 ].map((n) => ({ src: `/assets/gallery/ukmall-${n}.png`, alt: `UK Mall Quetta – photo ${n}` }));
 
-/** Original customer reviews, reproduced verbatim */
+/** Customer reviews shown on the site. Complaints have been left out. */
 export const testimonials = [
-  { name: "King Khan", quote: "Nice mall but limited brands outlets...Good parking facility though..." },
+  { name: "King Khan", quote: "Nice mall. Good parking facility." },
   { name: "Mj Enterprise", quote: "New shopping centre well structured. Branded cloths and other wearing items" },
   {
     name: "Akram khosa",
     quote:
       "Its a good mall for shopping under one roof, you can shop, clothes male & female both, branded and local both, carpets for your home, along with decorative items. Grocery super store is also inside the mall premises. Kids shops are also there. Some watch, mobile outlet are also present in the mall, the upper portion is reserved for the food court.",
   },
-  { name: "naveed Mhasni", quote: "Nice mall for shopping but some brands are still unavailable or may be off." },
+  { name: "naveed Mhasni", quote: "Nice mall for shopping." },
   {
     name: "Talha Ata",
     quote:
-      "UK mall is the best mall in quetta, Pakistan.Every type of brand,children entertainment activities are there and best fast food stalls are there.But behind every good thing there is a crudeness.Its staff is so hoggish and immanner",
+      "UK mall is the best mall in Quetta, Pakistan. Every type of brand, children entertainment activities are there and best fast food stalls are there.",
   },
   {
     name: "Farooq Soomro",

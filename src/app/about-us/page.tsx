@@ -11,12 +11,12 @@ import { aboutParagraphs, gallery, photos, site, stats } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "UK Mall is the most visited retail mall in Quetta – a state-of-the-art shopping complex with 200+ brands, an entertainment area and a food court.",
+    "UK Mall is the most visited retail mall in Quetta – a state-of-the-art shopping complex with local and international brands, an entertainment area and a food court.",
   alternates: { canonical: "/about-us" },
 };
 
 const pillars = [
-  { icon: Store, title: "200+ Brands", text: "Domestic and international brands in one state-of-the-art complex." },
+  { icon: Store, title: "Brands together", text: "Domestic and international brands in one state-of-the-art complex." },
   { icon: Gamepad2, title: "Entertainment Area", text: "Fun for children and families alongside your shopping." },
   { icon: UtensilsCrossed, title: "Food Court", text: "Dining options for every taste on the upper level." },
   { icon: ShieldCheck, title: "International Standards", text: "Designed by highly qualified local and international experts." },
@@ -29,7 +29,12 @@ export default function AboutPage() {
 
       <section className="py-20 sm:py-28">
         <div className="container-x grid items-center gap-16 lg:grid-cols-2">
-          <Reveal>
+          <Reveal delay={0.15} className="lg:order-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+              <AssetImage src={photos.shoppingCenter} alt="UK Mall Shopping Center" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <Reveal className="lg:order-1">
             <span className="eyebrow">About UK Mall</span>
             <h2 className="display mt-5 text-4xl text-ink-950 sm:text-5xl lg:text-[3.6rem]">
               The largest shopping mall in <span className="italic text-gold-600">Quetta</span>
@@ -39,15 +44,6 @@ export default function AboutPage() {
                 {p}
               </p>
             ))}
-          </Reveal>
-          <Reveal delay={0.15} className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <AssetImage src={photos.shoppingCenter} alt="UK Mall Shopping Center" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-6 -left-4 rounded-3xl bg-ink-950 p-6 text-white shadow-2xl sm:-left-10 sm:p-8">
-              <p className="display text-5xl text-gold-300"><Counter to={200} suffix="+" /></p>
-              <p className="mt-1 text-sm text-white/70">local & foreign brand stores</p>
-            </div>
           </Reveal>
         </div>
       </section>

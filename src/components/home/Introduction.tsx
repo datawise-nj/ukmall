@@ -24,12 +24,6 @@ export default function Introduction() {
               <AssetImage src={photos.exterior} alt="UK Mall exterior façade" fill sizes="240px" className="object-cover" />
             </div>
           </div>
-          <div className="absolute top-6 left-6 rounded-2xl bg-ink-950/85 px-5 py-4 text-white backdrop-blur">
-            <p className="display text-4xl text-gold-300">
-              <Counter to={200} suffix="+" />
-            </p>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/70">Brand stores</p>
-          </div>
         </Reveal>
 
         <div className="lg:col-span-6">

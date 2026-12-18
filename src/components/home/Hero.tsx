@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AssetImage from "@/components/AssetImage";
 import { photos, site } from "@/lib/site";
 
 const headline = ["Experience", "Shopping", "Like", "Never", "Before"];
@@ -16,23 +17,17 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink-950 text-white">
-      {/* Original UK Mall video, with the original exterior photograph as poster */}
-      <motion.div style={{ y }} className="absolute inset-0">
-        <video
-          className="h-full w-full scale-105 object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={photos.exterior}
-          aria-hidden
-        >
-          <source src={photos.heroVideo} type="video/mp4" />
-        </video>
+      <motion.div style={{ y }} className="absolute inset-0" aria-hidden>
+        <AssetImage
+          src={photos.shoppingCenter}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_40%]"
+        />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/35" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(235,184,31,0.18),transparent_55%)]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/35 to-ink-950/15" />
 
       <motion.div style={{ opacity: fade }} className="container-x relative pt-40 pb-20 sm:pb-28">
         <motion.span
@@ -73,33 +68,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.15 }}
-          className="mt-10 flex flex-wrap gap-4"
+          className="mt-10"
         >
           <Link href="#introduction" className="btn-gold group">
             Explore UK Mall <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <Link href="/about-us" className="btn-ghost">
-            Discover More
-          </Link>
         </motion.div>
-
-        <div className="mt-16 flex items-end justify-between gap-6 border-t border-white/15 pt-6 text-xs text-white/55">
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
-            {site.hours.rows.map((r) => (
-              <span key={r.days}>
-                <span className="text-white/40">{r.days}</span>{" "}
-                <span className="font-semibold text-white/85">{r.time}</span>
-              </span>
-            ))}
-          </div>
-          <a
-            href="#introduction"
-            className="hidden items-center gap-2 uppercase tracking-[0.25em] hover:text-white sm:flex"
-            aria-label="Scroll to introduction"
-          >
-            Scroll <ArrowDown className="h-4 w-4 animate-bounce" />
-          </a>
-        </div>
       </motion.div>
     </section>
   );

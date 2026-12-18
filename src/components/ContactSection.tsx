@@ -4,7 +4,13 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { site } from "@/lib/site";
 
-export default function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+export default function ContactSection({
+  headingAs = "h2",
+  showForm = true,
+}: {
+  headingAs?: "h1" | "h2";
+  showForm?: boolean;
+}) {
   const cards = [
     { icon: MapPin, title: "Main Address", value: site.address, href: site.mapLink, external: true },
     { icon: Phone, title: "Phone", value: site.phone, href: site.phoneHref },
@@ -22,7 +28,11 @@ export default function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" 
               We’d love to <span className="italic text-gold-600">welcome you</span>
             </>
           }
-          text="Find us on Hali Road in the heart of Quetta, or send us a message and our team will get back to you."
+          text={
+            showForm
+              ? "Find us on Hali Road in the heart of Quetta, or send us a message and our team will get back to you."
+              : "Find us on Hali Road in the heart of Quetta."
+          }
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
@@ -45,13 +55,15 @@ export default function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" 
             ))}
           </Reveal>
 
-          <Reveal delay={0.1} className="rounded-[2rem] bg-sand/70 p-6 sm:p-10 lg:col-span-7">
-            <h3 className="display text-3xl text-ink-950">Our Contact Form</h3>
-            <p className="mt-2 mb-8 text-sm text-ink-600">Questions about stores, events or leasing a shop? Write to us.</p>
-            <ContactForm />
-          </Reveal>
+          {showForm && (
+            <Reveal delay={0.1} className="rounded-[2rem] bg-sand/70 p-6 sm:p-10 lg:col-span-7">
+              <h3 className="display text-3xl text-ink-950">Our Contact Form</h3>
+              <p className="mt-2 mb-8 text-sm text-ink-600">Questions about stores, events or leasing a shop? Write to us.</p>
+              <ContactForm />
+            </Reveal>
+          )}
 
-          <Reveal delay={0.2} className="flex flex-col gap-6 lg:col-span-5">
+          <Reveal delay={0.2} className={`flex flex-col gap-6 ${showForm ? "lg:col-span-5" : "lg:col-span-12 lg:grid lg:grid-cols-2"}`}>
             <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-[2rem] bg-sand">
               <iframe
                 title="UK Mall location on Google Maps"

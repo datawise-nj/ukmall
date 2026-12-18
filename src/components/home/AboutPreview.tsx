@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import { aboutParagraphs, gallery } from "@/lib/site";
 
 const highlights = [
-  { icon: Store, label: "200+ domestic & international brands" },
+  { icon: Store, label: "Local and international brands, under one roof" },
   { icon: Gamepad2, label: "Entertainment area" },
   { icon: UtensilsCrossed, label: "Food court" },
   { icon: Building2, label: "Built to international standards" },
